@@ -1,0 +1,24 @@
+
+# Generated multimedia and release packages
+*.zip
+*.wasticker
+*.webm
+*.ogg
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local development
+.vscode/
+.idea/
+node_modules/
+*.log
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
