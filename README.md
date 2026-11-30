@@ -13,7 +13,7 @@ Select an image or video and optional separate audio, choose a start time, 5 or 
 
 ## Status and limitations
 
-Version 5.0 renames the tested 4.2.0 RC1 package. The author reported successful operation on desktop and mobile; the renamed package still requires a smoke test. Private WhatsApp interfaces can change or stop working. Check the destination and chat before retrying a failed send.
+Version 5.0 renames the tested 4.2.0 RC1 package. The author reported successful operation on desktop and mobile; the destination-confirmation change still requires a browser regression test. Private WhatsApp interfaces can change or stop working. Check the destination and chat before retrying a failed send.
 
 This independent project is not affiliated with Meta or WhatsApp. Use of undocumented interfaces may conflict with WhatsApp terms and may result in account restrictions. No authorization is implied. Use only media you have permission to share.
 

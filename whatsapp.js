@@ -1,5 +1,13 @@
 // Adapter based on the WhatsApp Web runtime reports supplied by the user.
-async function sendInPage(webp, ogg, duration, animated) {
+function getDestinationInPage() {
+  if (location.origin !== "https://web.whatsapp.com") throw Error("Abre WhatsApp Web");
+  const m = window.require("WAWebGetActiveStickerChat");
+  const chat = (m.default ?? m)();
+  if (!chat?.id) throw Error("Abre una conversación");
+  const id = chat.id.toString();
+  return {id, name: String(chat.formattedTitle || chat.name || chat.contact?.formattedName || id)};
+}
+async function sendInPage(webp, ogg, duration, animated, expectedId) {
   let stage = 'comprobación';
   try {
     if (location.origin !== 'https://web.whatsapp.com') throw Error('Abre WhatsApp Web');
@@ -8,6 +16,7 @@ async function sendInPage(webp, ogg, duration, animated) {
     const active = single('WAWebGetActiveStickerChat');
     const chat = active();
     if (!chat) throw Error('Abre una conversación');
+    if (!expectedId || chat.id.toString() !== expectedId) throw Error('La conversación cambió desde la confirmación');
     const gating = load('WAWebSoundStickerGating');
     if (!gating.isSoundStickerConsumptionEnabled()) throw Error('El consumo de stickers sonoros no está habilitado');
     const utils = load('WAWebSoundStickerUtils');
